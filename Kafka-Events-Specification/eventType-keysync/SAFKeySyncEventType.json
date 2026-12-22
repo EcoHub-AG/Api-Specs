@@ -62,13 +62,14 @@
       "$ref": "../event-common-types/ProcessStatusType.json"
     },
     "subProcessName": {
-      "description": "Identifier for the single generic exchange subprocess step.",
+      "description": "Identifier for the keysync subprocess step.",
       "type": "string",
       "enum": [
         "request",
         "transfer",
         "confirmed",
-        "excludeParticipant"
+        "excludeParticipant",
+        "activate"
       ]
     },
     "subProcessStatus": {
