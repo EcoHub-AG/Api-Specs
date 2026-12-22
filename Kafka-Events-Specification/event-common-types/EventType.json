@@ -9,6 +9,7 @@
     "ch.ecohub.saf.generic",
     "ch.ecohub.saf.ids",
     "ch.ecohub.saf.standard-error",
-    "ch.ecohub.saf.saf-error"
+    "ch.ecohub.saf.saf-error",
+    "ch.ecohub.saf.keysync"
   ]
 }
