@@ -83,6 +83,7 @@ paths:
                 - $ref: '#/components/schemas/SAFErrorEventType'
                 - $ref: '#/components/schemas/OfferNLPIErrorEventType'
                 - $ref: '#/components/schemas/ClaimsExperienceNlpiErrorEventType'
+                - $ref: '#/components/schemas/SAFKeySyncEventType'
             examples:
               eventWithPayloadExample:
                 summary: SAFEvent with offer.nlpi payload
@@ -1229,8 +1230,77 @@ components:
         - userAgent
         - licenceKey
         - businessDomain
+    SAFKeySyncEventType:
+    description: Generic Exchange SAF event used to exchange non-standardized business information and documents.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/iddef'
+        source:
+          $ref: '#/components/schemas/sourcedef'
+        specversion:
+          $ref: '#/components/schemas/specversiondef'
+        type:
+          description: Reverse DNS entry defining the Generic Exchange SAF event type.
+          type: string
+          enum:
+            - ch.ecohub.saf.generic
+        datacontenttype:
+          $ref: '#/components/schemas/datacontenttypedef'
+        dataschema:
+          $ref: '#/components/schemas/dataschemadef'
+        subject:
+          $ref: '#/components/schemas/subjectdef'
+        time:
+          $ref: '#/components/schemas/timedef'
+        licenceKey:
+          $ref: '#/components/schemas/LicenceKeyType'
+        userAgent:
+          $ref: '#/components/schemas/UserAgentType'
+        eventReceiver:
+          $ref: '#/components/schemas/SenderReceiverType'
+        eventSender:
+          $ref: '#/components/schemas/SenderReceiverType'
+        data:
+          $ref: '#/components/schemas/EventDataType'
+        processGroupId:
+          $ref: '#/components/schemas/ProcessGroupIdType'
+        processId:
+          $ref: '#/components/schemas/ProcessIdType'
+        processName:
+          $ref: '#/components/schemas/GenericProcessNameType'
+        processVersion:
+          $ref: '#/components/schemas/ProcessVersionType'
+        processStatus:
+          $ref: '#/components/schemas/ProcessStatusType'
+        subProcessName:
+          description: Identifier for the single generic exchange subprocess step.
+          type: string
+          enum:
+            - provide
+        subProcessStatus:
+          $ref: '#/components/schemas/SubProcessStatusType'
+        businessDomain:
+          $ref: '#/components/schemas/BusinessDomainType'
+      additionalProperties: false
+      required:
+        - id
+        - source
+        - specversion
+        - type
+        - processId
+        - processName
+        - processVersion
+        - subProcessName
+        - processStatus
+        - subProcessStatus
+        - eventReceiver
+        - eventSender
+        - userAgent
+        - licenceKey
+        - businessDomain
     SAFInquiryEventType:
-      description: 'SAF inquiry event, i.e. an event containing a generic message.'
+      description: 'SAF keysync event'
       type: object
       properties:
         id:
@@ -1243,7 +1313,7 @@ components:
           description: Reverse DNS entry defining the Standard process SAF inquiry event type. Restricted to ch.ecohub.saf.inquiry for Data Inquiry events (member of EventType).
           type: string
           enum:
-            - ch.ecohub.saf.inquiry
+            - ch.ecohub.saf.keysync
         datacontenttype:
           $ref: '#/components/schemas/datacontenttypedef'
         dataschema:
@@ -1274,6 +1344,13 @@ components:
           $ref: '#/components/schemas/ProcessStatusType'
         subProcessName:
           $ref: '#/components/schemas/SubProcessNameType'
+          type: string
+          enum:
+            - request
+            - transfer
+            - confirmed
+            - excludeParticipant
+            - activate
         subProcessStatus:
           $ref: '#/components/schemas/SubProcessStatusType'
       additionalProperties: false

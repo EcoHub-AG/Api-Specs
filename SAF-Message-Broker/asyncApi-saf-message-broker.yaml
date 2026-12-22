@@ -105,6 +105,8 @@ channels:
         $ref: '#/components/messages/offerNlpiErrorEvent'
       claimsExperienceNlpiErrorEvent:
         $ref: '#/components/messages/claimsExperienceNlpiErrorEvent'
+      safKeySyncEvent: 
+        $ref: '#/components/messages/safKeySyncEvent'
   eh.saf.offer.out.v1:
     address: eh.saf.{ecohubId}.offer.nlpi.out.v1
     bindings:
