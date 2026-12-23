@@ -105,6 +105,8 @@ channels:
         $ref: '#/components/messages/offerNlpiErrorEvent'
       claimsExperienceNlpiErrorEvent:
         $ref: '#/components/messages/claimsExperienceNlpiErrorEvent'
+      safKeySyncEvent: 
+        $ref: '#/components/messages/safKeySyncEvent'
   eh.saf.offer.out.v1:
     address: eh.saf.{ecohubId}.offer.nlpi.out.v1
     bindings:
@@ -132,6 +134,8 @@ channels:
         $ref: '#/components/messages/safErrorEvent'
       offerNlpiErrorEvent:
         $ref: '#/components/messages/offerNlpiErrorEvent'
+      safKeySyncEvent: 
+        $ref: '#/components/messages/safKeySyncEvent'
   eh.saf.commission.out.v1:
     address: eh.saf.{ecohubId}.commission.out.v1
     bindings:
@@ -663,6 +667,78 @@ components:
         reviewReason:
           description: Scalar projection of data.validationResults.reviewReason for search and operational triage.
           type: string
+      additionalProperties: false
+      required:
+        - id
+        - source
+        - specversion
+        - type
+        - processId
+        - processName
+        - processVersion
+        - subProcessName
+        - processStatus
+        - subProcessStatus
+        - eventReceiver
+        - eventSender
+        - userAgent
+        - licenceKey
+    SAFKeySyncEventType:
+      description: KeySync SAF event used to exchanged keys with other service providers.
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/iddef'
+        source:
+          $ref: '#/components/schemas/sourcedef'
+        specversion:
+          $ref: '#/components/schemas/specversiondef'
+        type:
+          description: Type of event. Restricted to ch.ecohub.saf.keysync for KeySync events (member of EventType).
+          type: string
+          enum:
+            - ch.ecohub.saf.keysync
+        datacontenttype:
+          $ref: '#/components/schemas/datacontenttypedef'
+        dataschema:
+          $ref: '#/components/schemas/dataschemadef'
+        subject:
+          $ref: '#/components/schemas/subjectdef'
+        time:
+          $ref: '#/components/schemas/timedef'
+        licenceKey:
+          $ref: '#/components/schemas/LicenceKeyType'
+        userAgent:
+          $ref: '#/components/schemas/UserAgentType'
+        eventReceiver:
+          $ref: '#/components/schemas/SenderReceiverType'
+        eventSender:
+          $ref: '#/components/schemas/SenderReceiverType'
+        data:
+          $ref: '#/components/schemas/EventDataType'
+        processGroupId:
+          $ref: '#/components/schemas/ProcessGroupIdType'
+        processId:
+          $ref: '#/components/schemas/ProcessIdType'
+        processName:
+          $ref: '#/components/schemas/ProcessNameType'
+        processVersion:
+          $ref: '#/components/schemas/ProcessVersionType'
+        processStatus:
+          $ref: '#/components/schemas/ProcessStatusType'
+        subProcessName:
+          description: Identifier for the single key sync subprocess step.
+          type: string
+          enum:
+            - request
+            - transfer
+            - confirmed
+            - excludeParticipant
+            - activate
+        subProcessStatus:
+          $ref: '#/components/schemas/SubProcessStatusType'
+        businessDomain:
+          $ref: '#/components/schemas/BusinessDomainType'
       additionalProperties: false
       required:
         - id
@@ -2414,6 +2490,19 @@ components:
       summary: Events that are used to send business errors, i.e. errors that are related to the transmitted business data.
       payload:
         $ref: '#/components/schemas/OfferNLPIErrorEventType'
+      bindings:
+        kafka:
+          key:
+            $ref: '#/components/schemas/SAFKeyType'
+          schemaIdLocation: 'payload'
+          schemaIdPayloadEncoding: 'confluent'
+          bindingVersion: '0.4.0'
+    safKeySyncEvent:
+      name: safKeySyncEvent
+      title: SAF Key Sync Event
+      summary: Events that are used to send key synchronization messages.
+      payload:
+        $ref: '#/components/schemas/SAFKeySyncEventType'
       bindings:
         kafka:
           key:

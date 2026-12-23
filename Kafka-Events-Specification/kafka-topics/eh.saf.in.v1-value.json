@@ -21,6 +21,9 @@
     },
     {
       "$ref": "../eventType-standard-error/ClaimsExperienceNlpiErrorEventType.json"
+    },
+    {
+      "$ref": "../eventType-keysync/SAFKeySyncEventType.json"
     }
   ]
 }

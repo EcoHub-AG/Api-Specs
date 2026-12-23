@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "description": "Secure KeySync event envelope",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "../CloudEventsType.json#/$defs/iddef"
+    },
+    "source": {
+      "$ref": "../CloudEventsType.json#/$defs/sourcedef"
+    },
+    "specversion": {
+      "$ref": "../CloudEventsType.json#/$defs/specversiondef"
+    },
+    "type": {
+      "description": "The type of SAF event. Restricted to ch.ecohub.saf.keysync for all KeySync events.",
+      "type": "string",
+      "enum": [
+        "ch.ecohub.saf.keysync"
+      ]
+    },
+    "datacontenttype": {
+      "$ref": "../CloudEventsType.json#/$defs/datacontenttypedef"
+    },
+    "dataschema": {
+      "$ref": "../CloudEventsType.json#/$defs/dataschemadef"
+    },
+    "subject": {
+      "$ref": "../CloudEventsType.json#/$defs/subjectdef"
+    },
+    "time": {
+      "$ref": "../CloudEventsType.json#/$defs/timedef"
+    },
+    "licenceKey": {
+      "$ref": "../event-common-types/LicenceKeyType.json"
+    },
+    "userAgent": {
+      "$ref": "../event-common-types/UserAgentType.json"
+    },
+    "eventReceiver": {
+      "$ref": "../event-common-types/SenderReceiverType.json"
+    },
+    "eventSender": {
+      "$ref": "../event-common-types/SenderReceiverType.json"
+    },
+    "data": {
+      "$ref": "../event-common-types/EventDataType.json"
+    },
+    "processGroupId": {
+      "$ref": "../event-common-types/ProcessGroupIdType.json"
+    },
+    "processId": {
+      "$ref": "../event-common-types/ProcessIdType.json"
+    },
+    "processName": {
+      "$ref": "../event-common-types/ProcessNameType.json"
+    },
+    "processVersion": {
+      "$ref": "../event-common-types/ProcessVersionType.json"
+    },
+    "processStatus": {
+      "$ref": "../event-common-types/ProcessStatusType.json"
+    },
+    "subProcessName": {
+      "description": "Identifier for the keysync subprocess step.",
+      "type": "string",
+      "enum": [
+        "request",
+        "transfer",
+        "confirmed",
+        "excludeParticipant",
+        "activate"
+      ]
+    },
+    "subProcessStatus": {
+      "$ref": "../event-common-types/SubProcessStatusType.json"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type",
+    "processId",
+    "processName",
+    "processVersion",
+    "subProcessName",
+    "processStatus",
+    "subProcessStatus",
+    "eventReceiver",
+    "eventSender",
+    "userAgent",
+    "licenceKey"
+  ]
+}

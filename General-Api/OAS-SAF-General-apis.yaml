@@ -6,7 +6,7 @@
 openapi: 3.0.3
 info:
   title: "Standard API Framework: General API"
-  version: 3.0.0
+  version: 4.0.0
   x-ecohub-license: >
     © 2025 EcoHub AG. Usage restricted. Prior written authorization required. Swiss law applies.
   description: >
@@ -16,6 +16,10 @@ info:
     bearer token must be provided. The certificate or oAuth2 credentials can be acquired using 
     the /techUserEnrolment endpoint of this API.
     
+    ### Changes in Version 4.0.0
+      - Adjusted url path segment from /v3 to /v4
+      - Added `keysync` to `supportedProcesses` to indicate support for Key Sync events.
+    
     ### Changes in Version 3.0.0
       - Adjusted url path segment from /v2 to /v3
       - Added `generic` to `supportedProcesses` to indicate support for Generic Exchange events.
@@ -24,10 +28,10 @@ info:
     
     *changes in previous versions are available in the changelog file in GitHub*
 servers:
-  - url: https://services.test-myecohub.ch/general/v3
+  - url: https://services.test-myecohub.ch/general/v4
     variables: {}
     description: EcoHub IAT Environment
-  - url: https://services.myecohub.ch/general/v3
+  - url: https://services.myecohub.ch/general/v4
     variables: {}
     description: EcoHub PROD Environment
 paths:
@@ -303,6 +307,7 @@ components:
               - generic
               - claimsExperience.nlpi
               - ids
+              - keysync
           processVersion:
             description: Version of the used core process
             type: string
