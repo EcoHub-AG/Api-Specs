@@ -1231,7 +1231,7 @@ components:
         - licenceKey
         - businessDomain
     SAFKeySyncEventType:
-    description: Generic Exchange SAF event used to exchange non-standardized business information and documents.
+      description: KeySync SAF event used to exchanged keys with other service providers.
       type: object
       properties:
         id:
@@ -1241,10 +1241,10 @@ components:
         specversion:
           $ref: '#/components/schemas/specversiondef'
         type:
-          description: Reverse DNS entry defining the Generic Exchange SAF event type.
+          description: Type of event. Restricted to ch.ecohub.saf.keysync for KeySync events (member of EventType).
           type: string
           enum:
-            - ch.ecohub.saf.generic
+            - ch.ecohub.saf.keysync
         datacontenttype:
           $ref: '#/components/schemas/datacontenttypedef'
         dataschema:
@@ -1268,16 +1268,20 @@ components:
         processId:
           $ref: '#/components/schemas/ProcessIdType'
         processName:
-          $ref: '#/components/schemas/GenericProcessNameType'
+          $ref: '#/components/schemas/ProcessNameType'
         processVersion:
           $ref: '#/components/schemas/ProcessVersionType'
         processStatus:
           $ref: '#/components/schemas/ProcessStatusType'
         subProcessName:
-          description: Identifier for the single generic exchange subprocess step.
+          description: Identifier for the single key sync subprocess step.
           type: string
           enum:
-            - provide
+            - request
+            - transfer
+            - confirmed
+            - excludeParticipant
+            - activate
         subProcessStatus:
           $ref: '#/components/schemas/SubProcessStatusType'
         businessDomain:
@@ -1298,9 +1302,8 @@ components:
         - eventSender
         - userAgent
         - licenceKey
-        - businessDomain
     SAFInquiryEventType:
-      description: 'SAF keysync event'
+      description: 'SAF Inquiry event'
       type: object
       properties:
         id:
@@ -1313,7 +1316,7 @@ components:
           description: Reverse DNS entry defining the Standard process SAF inquiry event type. Restricted to ch.ecohub.saf.inquiry for Data Inquiry events (member of EventType).
           type: string
           enum:
-            - ch.ecohub.saf.keysync
+            - ch.ecohub.saf.inquiry
         datacontenttype:
           $ref: '#/components/schemas/datacontenttypedef'
         dataschema:
@@ -1344,13 +1347,6 @@ components:
           $ref: '#/components/schemas/ProcessStatusType'
         subProcessName:
           $ref: '#/components/schemas/SubProcessNameType'
-          type: string
-          enum:
-            - request
-            - transfer
-            - confirmed
-            - excludeParticipant
-            - activate
         subProcessStatus:
           $ref: '#/components/schemas/SubProcessStatusType'
       additionalProperties: false

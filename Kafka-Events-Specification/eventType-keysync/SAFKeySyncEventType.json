@@ -13,7 +13,7 @@
       "$ref": "../CloudEventsType.json#/$defs/specversiondef"
     },
     "type": {
-      "description": "Reverse DNS entry defining the Generic Exchange SAF event type. Restricted to ch.ecohub.saf.generic for Generic events (member of EventType).",
+      "description": "The type of SAF event. Restricted to ch.ecohub.saf.keysync for all KeySync events.",
       "type": "string",
       "enum": [
         "ch.ecohub.saf.keysync"
@@ -53,7 +53,7 @@
       "$ref": "../event-common-types/ProcessIdType.json"
     },
     "processName": {
-      "$ref": "../event-common-types/GenericProcessNameType.json"
+      "$ref": "../event-common-types/ProcessNameType.json"
     },
     "processVersion": {
       "$ref": "../event-common-types/ProcessVersionType.json"
@@ -92,47 +92,5 @@
     "eventSender",
     "userAgent",
     "licenceKey"
-  ],
-  "examples": [
-    {
-      "name": "genericEventWithPayloadExample",
-      "summary": "Generic Exchange SAF event",
-      "payload": {
-        "id": "044d2e50-12d6-43e4-bb1b-7b54841c9c82",
-        "source": "http://www.myecohub.ch/ecoHub-mock-broker-producer1",
-        "specversion": "1.0",
-        "type": "ch.ecohub.saf.keysync",
-        "datacontenttype": "application/json",
-        "dataschema": "..",
-        "subject": "Rotation of keys from 1.0.0 to 2.0.0",
-        "time": "2027-01-17T14:15:22.000Z",
-        "licenceKey": "REcxZEVMZWV1UXFwOUZwaz...",
-        "userAgent": {
-          "name": "BS1",
-          "version": "1.0"
-        },
-        "eventReceiver": {
-          "category": "serviceprovider",
-          "id": "IDP1234567"
-        },
-        "eventSender": {
-          "category": "serviceprovider",
-          "id": "IDP7654321"
-        },
-        "data": {
-          "payload": "V2UgZGlkbid0IGluY2x1ZGUgdGhlIGZ1bGwgcGF5bG9hZCBoZ...",
-          "payloadSignature": "MEYCIQD76gKbAynmvE5Ndq+Tnnf/aBziZlryXkP",
-          "encryptionKey": "urpx9D/0MwvQoCz3nNcQyMpEh2VEW6X7TiMmIfH...",
-          "publicKeyVersion": "1.1",
-          "signatureKeyVersion": "1.3"
-        },
-        "processId": "ff9275bf-5b35-492e-bdd2-c217e151d335",
-        "processName": "keysync",
-        "processVersion": "1.0.0",
-        "processStatus": "active",
-        "subProcessName": "transfer",
-        "subProcessStatus": "Created"
-      }
-    }
   ]
 }
